@@ -16,6 +16,7 @@ grep -iE 'reseed|network status|tunnels' /var/log/i2pd/i2pd.log | tail
 - **Proxy HTTP** (eepsites) : `curl -x http://127.0.0.1:<port_http> http://identiguy.i2p/`
 - **Proxy SOCKS** : `curl --socks5-hostname 127.0.0.1:<port_socks> http://identiguy.i2p/`
 - **Pont SAM** (SAMv3) : `127.0.0.1:<port_sam>` (TCP ; datagrammes sur `<port_sam>-1`).
+- **Torrents** (i2pd 3.0+) : `https://<domaine>/torrents/web/index.html` — derrière le SSO. Liens magnet et fichiers `.torrent` ; trackers et DHT circulent dans I2P. Fichier géré : `/etc/i2pd/tunnels.conf.d/torrents.conf`.
 - **Tunnels supplémentaires** : déposez des fichiers dans `/etc/i2pd/tunnels.conf.d/` (exemples dans `/etc/i2pd/tunnels.conf`) puis `systemctl restart i2pd`.
 
 Remplacez `<port_http>` etc. par les valeurs choisies à l'installation : `yunohost app setting i2pd list`.

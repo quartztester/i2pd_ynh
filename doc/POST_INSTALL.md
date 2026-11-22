@@ -16,6 +16,7 @@ grep -iE 'reseed|network status|tunnels' /var/log/i2pd/i2pd.log | tail
 - **HTTP proxy** (eepsites): `curl -x http://127.0.0.1:<port_http> http://identiguy.i2p/`
 - **SOCKS proxy**: `curl --socks5-hostname 127.0.0.1:<port_socks> http://identiguy.i2p/`
 - **SAM bridge** for SAMv3-speaking apps: `127.0.0.1:<port_sam>` (TCP; datagrams on `<port_sam>-1`).
+- **Torrents** (i2pd 3.0+): `https://<domain>/torrents/web/index.html` — behind SSO. Magnet links and `.torrent` files; trackers and DHT run inside I2P. Managed drop-in: `/etc/i2pd/tunnels.conf.d/torrents.conf`.
 - **Extra tunnels**: drop files into `/etc/i2pd/tunnels.conf.d/` (see the examples in `/etc/i2pd/tunnels.conf`) and `systemctl restart i2pd`.
 
 Replace `<port_http>` etc. with the values you chose at install: `yunohost app setting i2pd list`.

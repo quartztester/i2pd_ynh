@@ -3,7 +3,7 @@
 ## What runs where
 
 - Binary, systemd unit (`i2pd.service`), user `i2pd` and AppArmor profile all come from upstream's pinned release deb. The pin (version + per-architecture sha256) lives in `scripts/_common.sh` of the app repository — to upgrade, bump it and the manifest version, then `yunohost app upgrade i2pd`.
-- Managed configuration: `/etc/i2pd/i2pd.conf` and `/etc/i2pd/tunnels.conf` (checksum-tracked: local edits are detected and preserved at upgrade). Drop-in tunnel definitions: `/etc/i2pd/tunnels.conf.d/*.conf` (picked up via the unit's `--tunnelsdir`).
+- Managed configuration: `/etc/i2pd/i2pd.conf`, `/etc/i2pd/tunnels.conf` and `/etc/i2pd/tunnels.conf.d/torrents.conf` (the built-in 3.0 torrents client: UI/RPC on `port_rpc`, loopback) (checksum-tracked: local edits are detected and preserved at upgrade). Drop-in tunnel definitions: `/etc/i2pd/tunnels.conf.d/*.conf` (picked up via the unit's `--tunnelsdir`).
 - Data: `/var/lib/i2pd` — router identity, netDb, addressbook, reseed certificates. It survives a plain `yunohost app remove i2pd`, so a reinstall resumes as the same router; it is only deleted with `yunohost app remove i2pd --purge`.
 - Logs: `/var/log/i2pd/i2pd.log` (logrotate comes from the deb). Also visible in `yunohost service log i2pd`.
 
@@ -18,6 +18,7 @@ Settings readable with `yunohost app setting i2pd get -k <key>`:
 | `port_http` | 4444 | built-in eepsite HTTP proxy — loopback |
 | `port_socks` | 4447 | built-in eepsite SOCKS proxy — loopback |
 | `port_sam` | 7656 | SAMv3 bridge TCP — loopback (`port_sam_udp` = TCP−1) |
+| `port_rpc` | 7071 | torrents client UI + JSON-RPC — loopback, proxied by nginx under `/torrents/` |
 
 To change one: edit `/etc/i2pd/i2pd.conf`, then `systemctl restart i2pd`. The loopback services are not availability-checked again afterwards, so pick free ports yourself (`ss -H -ltn | grep :PORT`).
 

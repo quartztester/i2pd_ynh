@@ -37,6 +37,13 @@ chmod -R u+rwX,go= /var/lib/i2pd
 
 chmod 644 "$I2PD_CONFD/i2pd.conf" "$I2PD_CONFD/tunnels.conf"
 
+# Built-in torrents client (i2pd 3.0+); recreates backups taken before it existed
+ynh_app_setting_set_default --key=port_rpc --value=7071
+mkdir -p "$I2PD_CONFD/tunnels.conf.d"
+ynh_config_add --template="torrents-tunnel.conf" \
+    --destination="$I2PD_CONFD/tunnels.conf.d/torrents.conf"
+chmod 644 "$I2PD_CONFD/tunnels.conf.d/torrents.conf"
+
 #=================================================
 # RESTORE SYSTEM CONFIGURATION
 #=================================================

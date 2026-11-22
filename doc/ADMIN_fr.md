@@ -18,6 +18,7 @@ Lisibles avec `yunohost app setting i2pd get -k <clé>` :
 | `port_http` | 4444 | proxy HTTP eepsite intégré — loopback |
 | `port_socks` | 4447 | proxy SOCKS eepsite intégré — loopback |
 | `port_sam` | 7656 | pont SAMv3 TCP — loopback (`port_sam_udp` = TCP−1) |
+| `port_rpc` | 7071 | UI + JSON-RPC du client torrents — loopback, proxyfié par nginx sous `/torrents/` |
 
 Pour en changer : éditez `/etc/i2pd/i2pd.conf` puis `systemctl restart i2pd`.
 

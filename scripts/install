@@ -29,6 +29,10 @@ fi
 port_sam_udp=$((port_sam - 1))
 ynh_app_setting_set --key=port_sam_udp --value=$port_sam_udp
 
+# Loopback port for the built-in torrents UI/RPC (nginx re-exposes /torrents/)
+port_rpc=7071
+ynh_app_setting_set --key=port_rpc --value=$port_rpc
+
 #=================================================
 # SANITY CHECKS
 #=================================================
@@ -37,6 +41,7 @@ ynh_app_setting_set --key=port_sam_udp --value=$port_sam_udp
 ynh_check_tcp_port_free "$port_http"
 ynh_check_tcp_port_free "$port_socks"
 ynh_check_tcp_port_free "$port_sam"
+ynh_check_tcp_port_free "$port_rpc"
 
 #=================================================
 # APP INITIAL CONFIGURATION
@@ -50,9 +55,12 @@ mkdir -p "$I2PD_CONFD/tunnels.conf.d"
 # unit/AppArmor/user/datadir come from the deb; we only manage configuration
 ynh_config_add --template="i2pd.conf" --destination="$I2PD_CONFD/i2pd.conf"
 ynh_config_add --template="tunnels.conf" --destination="$I2PD_CONFD/tunnels.conf"
+ynh_config_add --template="torrents-tunnel.conf" \
+    --destination="$I2PD_CONFD/tunnels.conf.d/torrents.conf"
 
 # keep 644: the i2pd user must read conffiles the deb ships as root:root 644
-chmod 644 "$I2PD_CONFD/i2pd.conf" "$I2PD_CONFD/tunnels.conf"
+chmod 644 "$I2PD_CONFD/i2pd.conf" "$I2PD_CONFD/tunnels.conf" \
+    "$I2PD_CONFD/tunnels.conf.d/torrents.conf"
 
 #=================================================
 # INSTALL UPSTREAM PACKAGE
