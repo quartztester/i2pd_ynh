@@ -84,6 +84,10 @@ ynh_config_add --template="systemd-override.conf" \
 systemctl daemon-reload
 systemctl enable "$I2PD_UNIT" --quiet
 
+# Cap i2pd's own log at 10M/1 rotation (the deb's logrotate keeps 5 files).
+# i2pd 2.x has no usable logmax directive, so the cap lives here.
+ynh_config_add --template="logrotate.conf" --destination="/etc/logrotate.d/$app"
+
 # Create the dedicated NGINX config using the conf/nginx.conf template
 ynh_config_add_nginx
 

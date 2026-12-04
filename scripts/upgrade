@@ -52,6 +52,9 @@ ynh_script_progression "Upgrading system configurations related to i2pd..."
 mkdir -p "/etc/systemd/system/${I2PD_UNIT}.service.d"
 ynh_config_add --template="systemd-override.conf" \
     --destination="/etc/systemd/system/${I2PD_UNIT}.service.d/$app.conf"
+
+# Log cap: 10M max, single rotation (see conf/logrotate.conf)
+ynh_config_add --template="logrotate.conf" --destination="/etc/logrotate.d/$app"
 systemctl daemon-reload
 
 ynh_config_add_nginx
