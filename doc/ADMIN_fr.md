@@ -31,6 +31,22 @@ Les deux apps routeur peuvent tourner simultanément sur le même serveur. Seuls
 - Laissez la section `[i2cp]` d'i2pd désactivée (défaut amont) : le routeur Java sert l'I2CP sur 7654.
 - Noms de service, utilisateurs système, répertoires de données et vhosts nginx sont totalement séparés.
 
+## Ports quand les deux routeurs tournent
+
+Tous en loopback sauf mention. La colonne de droite donne les valeurs par défaut d'une installation fraîche de l'app `java_i2p`.
+
+| Service | i2pd | java_i2p |
+|---|---|---|
+| Console web (nginx + SSO) | 7070 | 7657 |
+| Port pair I2NP (TCP+UDP, redirection ouverte) | 4567 | 51427 |
+| Proxy HTTP | 4444 → p. ex. 4447 | 4444 |
+| Proxy HTTPS/CONNECT | — | 4445 |
+| Proxy SOCKS | 4447 → 4448 seulement si HTTP est passé à 4447 | — |
+| Pont SAM | 7656 (repli automatique sur 7666) | 7656 |
+| Tunnels clients IRC / SMTP / POP | — | 6668 / 7659 / 7660 |
+| Jetty eepsite | — | 7658 |
+| I2CP | 7654 (désactivé par défaut) | 7654 |
+
 ## Opérations courantes
 
 - Redémarrer : `systemctl restart i2pd`

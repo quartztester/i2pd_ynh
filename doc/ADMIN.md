@@ -31,6 +31,22 @@ Both router apps can run on the same server at the same time. The only inherited
 - Keep i2pd's `[i2cp]` section disabled (upstream default): the Java router serves I2CP on 7654.
 - Service names, system users, data directories and nginx vhosts are fully separate (`i2pd` service/user/`/var/lib/i2pd` vs the Java app's own service under `/home/yunohost.app/java_i2p`).
 
+## Ports when both routers run
+
+All loopback unless noted. The right-hand column is the `java_i2p` app's fresh-install defaults.
+
+| Service | i2pd | java_i2p |
+|---|---|---|
+| Webconsole (nginx + SSO) | 7070 | 7657 |
+| I2NP peer port (TCP+UDP, firewalled open) | 4567 | 51427 |
+| HTTP proxy | 4444 → pick e.g. 4447 | 4444 |
+| HTTPS/CONNECT proxy | — | 4445 |
+| SOCKS proxy | 4447 → 4448 only if HTTP moved to 4447 | — |
+| SAM bridge | 7656 (auto-fallback to 7666) | 7656 |
+| IRC / SMTP / POP client tunnels | — | 6668 / 7659 / 7660 |
+| Eepsite Jetty | — | 7658 |
+| I2CP | 7654 (disabled by default) | 7654 |
+
 ## Common operations
 
 - Restart: `systemctl restart i2pd`
